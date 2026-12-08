@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="robots" content="noindex, nofollow">
+<title>Din startguide 2027</title>
+<meta name="description" content="Svar på dina frågor och en checklista inför att du startar enskild firma.">
+<link rel="stylesheet" href="typsnitt.css">
+<link rel="stylesheet" href="deltagare.css?v=2">
+<style>
+  .topprad { position: sticky; top: 0; z-index: 30;
+    background: rgba(251, 247, 239, 0.94); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(18, 50, 82, 0.1); }
+  .topprad .ram { display: flex; align-items: center; padding-block: 12px;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--navy); }
+
+  .intro-kort { max-width: 46rem; }
+  .sand { background: var(--sand); border-radius: 18px; padding: 18px 20px; }
+  .sand p { margin: 0; color: var(--dampad); }
+  .sand p + p { margin-top: 8px; }
+  .sand b { color: var(--navy); }
+
+  .fraga { background: #fff; border: 1px solid rgba(18, 50, 82, 0.16);
+    border-top: 5px solid var(--navy); border-radius: 18px;
+    box-shadow: 0 2px 12px rgba(18, 50, 82, 0.06); margin: 0 0 14px; }
+  .fraga summary { list-style: none; cursor: pointer; padding: 20px 56px 20px 24px;
+    font-size: 18px; font-weight: 700; line-height: 1.35; color: var(--navy);
+    position: relative; min-height: 44px; }
+  .fraga summary::-webkit-details-marker { display: none; }
+  .fraga summary::after { content: ""; position: absolute; right: 24px; top: 50%;
+    width: 9px; height: 9px; margin-top: -7px;
+    border-right: 2px solid var(--accent-mork); border-bottom: 2px solid var(--accent-mork);
+    transform: rotate(45deg); transition: transform 0.15s; }
+  .fraga[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+  .fraga summary:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; border-radius: 14px; }
+  .svar { padding: 0 24px 22px; max-width: 46rem; }
+  .svar p { margin: 0 0 12px; color: var(--dampad); }
+  .svar ul { margin: 0 0 12px; padding-left: 1.15em; color: var(--dampad); }
+  .svar li { margin-bottom: 5px; }
+  .svar b { color: var(--navy); }
+  .svar .rek { background: var(--sand); border-radius: 14px; padding: 12px 16px; margin: 4px 0 12px; }
+  .svar .rek p { margin: 0; color: var(--navy); }
+  .svar .rek .etikett { margin-bottom: 4px; }
+
+  .checklista { display: grid; gap: 18px; }
+  .lista { background: #fff; border: 1px solid rgba(18, 50, 82, 0.16);
+    border-top: 5px solid var(--navy); border-radius: 18px; padding: 22px 24px 14px;
+    box-shadow: 0 2px 12px rgba(18, 50, 82, 0.06); }
+  .lista:nth-child(2) { border-top-color: var(--accent); }
+  .lista:nth-child(3) { border-top-color: var(--persika); }
+  .lista:nth-child(4) { border-top-color: var(--guld); }
+  .lista h3 { margin: 0 0 10px; font-size: 19px; font-weight: 700; }
+  .lista label { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0;
+    border-top: 1px solid var(--linje); cursor: pointer; color: var(--navy); }
+  .lista label:first-of-type { border-top: 0; }
+  .lista input { width: 22px; height: 22px; margin: 2px 0 0; flex: none; accent-color: var(--accent-mork); }
+  .lista input:checked + span { color: var(--dampad); text-decoration: line-through; }
+  .raknare { margin: 0 0 18px; font-weight: 700; color: var(--navy); }
+
+  .fem { display: grid; gap: 16px; }
+  @media (min-width: 720px) { .fem { grid-template-columns: repeat(2, 1fr); } }
+  .fem > div { background: var(--kram); border: 1px solid var(--linje);
+    border-top: 5px solid var(--navy); border-radius: 18px; padding: 20px 22px 22px; }
+  .fem > div:nth-child(2n) { border-top-color: var(--accent); }
+  .fem > div:nth-child(3n) { border-top-color: var(--persika); }
+  .fem h3 { margin: 0 0 6px; font-size: 18px; font-weight: 700; }
+  .fem p { margin: 0; color: var(--dampad); font-size: 15.5px; }
+
+  .hjul { list-style: none; margin: 0; padding: 0; background: #fff;
+    border: 1px solid rgba(18, 50, 82, 0.16); border-top: 5px solid var(--navy);
+    border-radius: 18px; }
+  .hjul li { display: grid; gap: 2px 18px; padding: 15px 22px; border-top: 1px solid var(--linje); }
+  .hjul li:first-child { border-top: 0; }
+  .hjul b { color: var(--navy); }
+  .hjul span { color: var(--dampad); }
+  @media (min-width: 720px) { .hjul li { grid-template-columns: 13rem 1fr; } }
+
+  .lankar { display: flex; flex-wrap: wrap; gap: 10px; }
+  .fot { padding-block: 10px 54px; }
+  .fot p { margin: 0; font-size: 14.5px; color: var(--dampad); }
+  @media print { .topprad { position: static; } .fraga:not([open]) .svar { display: block; } }
+</style>
+</head>
+<body>
+
+<div class="topprad">
+  <div class="ram">Startguide 2027</div>
+</div>
+
+<header class="topp">
+  <div class="ram">
+    <p class="halsning">Till Cecilia</p>
+    <h1>Din startguide 2027<br><em>för enskild firma.</em></h1>
+    <p class="ingress">Här finns svar på dina frågor, en checklista att bocka av och de rutiner som återkommer under året. Du behöver inte ta allt på en gång. Spara sidan och kom tillbaka när du vill.</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="ram">
+    <div class="sand intro-kort">
+      <p><b>Så använder du sidan.</b> Frågorna och svaren ligger först. Längre ner finns en checklista du kan bocka av, så att du ser vad som är gjort och vad som återstår.</p>
+      <p>Belopp och regler ändras. Kolla alltid aktuell uppgift hos Skatteverket och Verksamt innan du bestämmer dig.</p>
+    </div>
+  </section>
+
+  <section class="ram">
+    <p class="etikett">Dina frågor</p>
+    <h2>Svar, i den ordning du ställde dem.</h2>
+    <p class="under">Klicka på en fråga för att öppna svaret.</p>
+
+    <details class="fraga">
+      <summary>Bör jag anmäla företagsnamnet till Bolagsverket?</summary>
+      <div class="svar">
+        <p>Det beror på var du ska verka. Är det framför allt lokalt är det inte lika viktigt. Vill du verka nationellt är det värt att tänka efter, men var uppmärksam på att ett registrerat firmanamn för enskild firma skyddas bara i det <b>län</b> där du registrerar det.</p>
+        <ul>
+          <li>Registreringen kostar <b>1 800 kr</b> via e-tjänst och 2 100 kr med blankett hos Bolagsverket. Fler län kostar extra.</li>
+          <li>Skydd i hela landet får du först med varumärkesskydd hos PRV, eller som aktiebolag.</li>
+        </ul>
+        <div class="rek"><p class="etikett">Vår rekommendation</p><p>Det är inte nödvändigt i dagsläget, och du kan registrera namnet senare om du bygger ett varumärke. Kolla däremot att namnet och domänen är lediga innan du bestämmer dig.</p></div>
+      </div>
+    </details>
+
+    <details class="fraga">
+      <summary>Vilken typ av hemsida ska jag skapa, med e-post och domännamn?</summary>
+      <div class="svar">
+        <p><b>Hemsidan.</b> Vi gör ett första utkast tillsammans på den timme du har kvar i år, och jobbar vidare från det med dina nya timmar nästa år. Du berättar vad du vill med sidan, antingen i ett röstmeddelande eller skriftligt, och skickar gärna skärmdumpar av sidor du gillar, så att vi får en känsla för färger och stil. Den här typen av sida går snabbare att få upp än en i Wix eller Loopia och blir oftast riktigt bra. Den är något ovanare att uppdatera själv, så små ändringar tar vi tillsammans.</p>
+        <div class="rek"><p class="etikett">Domän och e-post</p><p>Domän hos Loopia, som har svensk telefonsupport, registrerad i ditt eget namn. E-post via Google Workspace Starter, så får du Gmail på din egen adress, plus kalender och Meet.</p></div>
+        <ul>
+          <li><b>Kostnad:</b> Google Workspace Starter kostar ungefär 75-80 kr i månaden. Lägst pris kräver ett års bindning. Domänen har en årsavgift hos Loopia.</li>
+          <li><b>Tekniken:</b> domänen kopplas till Google så att mejlet hamnar rätt. Det gör vi tillsammans under ett av våra möten.</li>
+          <li><b>Kontot:</b> företagets Gmail är ett eget konto, skilt från ditt privata. Du byter konto i webbläsaren eller lägger till det i mobilen.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="fraga">
+      <summary>Vad bör ingå i en försäkring?</summary>
+      <div class="svar">
+        <div class="rek"><p class="etikett">Vår rekommendation</p><p>En <b>ansvarsförsäkring</b> är bra att ha. Den kostar ofta ungefär 150 kr i månaden, men priset varierar med verksamhet och bolag.</p></div>
+        <p>Som egenföretagare behöver du på sikt också tänka på pensionen och kanske spara lite extra, antingen i en försäkring eller privat. Det är inget du behöver ta ställning till nu.</p>
+        <p>Jämför minst två offerter och tacka nej till tillval du inte behöver. Fråga gärna ditt fackförbund eller din branschorganisation, som ofta har förmånliga gruppavtal.</p>
+      </div>
+    </details>
+
+    <details class="fraga">
+      <summary>Vilket bokföringsprogram är enkelt, säkert och prisvärt?</summary>
+      <div class="svar">
+        <div class="rek"><p class="etikett">Vår rekommendation</p><p>Börja i <b>Speedledger</b>. Där kan du ringa och chatta och få hjälp med hur du bokför olika saker. Det kostar ungefär lika mycket som de andra stora programmen. Då lär du dig bokföringen och kan sedan klara det själv, med support när du behöver fråga.</p></div>
+        <p>Det finns också ett kostnadsfritt program som heter <b>Doer</b>, men där har du inte tillgång till support på samma sätt. Kolla aktuellt pris och erbjudande för Speedledger innan du väljer.</p>
+      </div>
+    </details>
+
+    <details class="fraga">
+      <summary>Banken: vad behövs mer än ett konto med bankgiro?</summary>
+      <div class="svar">
+        <p>Du behöver ett <b>företagskonto</b> och ett <b>bankgironummer</b> kopplat till det. Det är egentligen allt.</p>
+        <p>Längre fram kan du lägga till företagskort och Swish för företag om du får behov av det. Ett eget konto för skatt och moms gör det lättare att hålla koll.</p>
+      </div>
+    </details>
+
+    <details class="fraga">
+      <summary>Finns det en to-do-lista för vad man förväntas göra under året?</summary>
+      <div class="svar">
+        <p>Det du behöver göra är i stort sett två saker:</p>
+        <ul>
+          <li><b>Redovisa din moms</b> enligt det intervall du angav i ansökan: varje månad, var tredje månad eller en gång om året.</li>
+          <li><b>Redovisa din näringsverksamhet</b> i samband med din inkomstdeklaration.</li>
+        </ul>
+        <p>Därutöver bokför du löpande och sparar underlagen. Du har också Trello-mallen vi skickade i november, och checklistan längre ner på den här sidan.</p>
+      </div>
+    </details>
+
+    <details class="fraga">
+      <summary>Vad är viktigt att tänka på i början, och längre fram?</summary>
+      <div class="svar">
+        <ul>
+          <li><b>Skatt:</b> lägg undan runt 30 procent av vinsten på ett eget konto, så får du inga överraskningar.</li>
+          <li><b>FA-skatt:</b> har du en anställning vid sidan av ska du ansöka om F-skatt med villkor (FA-skatt), inte bara F-skatt.</li>
+          <li><b>Handläggningstid:</b> Skatteverket kan behöva några veckor. Kolla att din ansökan är inne i god tid före 1 januari.</li>
+          <li><b>Avtal och fakturor:</b> ha enkla villkor i skrift, och kolla vad som ska stå på fakturorna.</li>
+          <li><b>Trygghet:</b> se över sjukpenning och a-kassa, eftersom skyddet är annorlunda när du är egen. En buffert ger lugn de första månaderna.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="ram">
+    <p class="etikett">Checklista</p>
+    <h2>Inför den 1 januari 2027.</h2>
+    <p class="under">Bocka av när du är klar. Dina val sparas i den här webbläsaren, och ingen annan ser dem.</p>
+    <p class="raknare" id="raknare" aria-live="polite"></p>
+
+    <div class="checklista">
+      <div class="lista">
+        <h3>Registrering</h3>
+        <label><input type="checkbox" data-k="reg1"><span>Kontrollera att F-skatt eller FA-skatt är godkänd</span></label>
+        <label><input type="checkbox" data-k="reg2"><span>Kontrollera momsregistrering och vilket intervall du angav</span></label>
+        <label><input type="checkbox" data-k="reg3"><span>Kontrollera beslutet om preliminärskatt</span></label>
+        <label><input type="checkbox" data-k="reg4"><span>Ta ställning till registrering av företagsnamn</span></label>
+        <label><input type="checkbox" data-k="reg5"><span>Kontrollera om din bransch kräver tillstånd</span></label>
+      </div>
+      <div class="lista">
+        <h3>Ekonomi och administration</h3>
+        <label><input type="checkbox" data-k="ek1"><span>Öppna företagskonto med bankgiro</span></label>
+        <label><input type="checkbox" data-k="ek2"><span>Välj bokföringsprogram och prova det</span></label>
+        <label><input type="checkbox" data-k="ek3"><span>Ordna ett separat konto för skatt och moms</span></label>
+        <label><input type="checkbox" data-k="ek4"><span>Skapa en rutin för kvitton och fakturering</span></label>
+        <label><input type="checkbox" data-k="ek5"><span>Spara kvitton från 2026 som rör verksamheten</span></label>
+      </div>
+      <div class="lista">
+        <h3>Digitala verktyg</h3>
+        <label><input type="checkbox" data-k="dig1"><span>Kolla att företagsnamnet och domänen är lediga</span></label>
+        <label><input type="checkbox" data-k="dig2"><span>Registrera domänen hos Loopia, i ditt eget namn</span></label>
+        <label><input type="checkbox" data-k="dig3"><span>Köp Google Workspace Starter och koppla domänen</span></label>
+        <label><input type="checkbox" data-k="dig4"><span>Skicka röstmeddelande eller text om hemsidan</span></label>
+      </div>
+      <div class="lista">
+        <h3>Trygghet</h3>
+        <label><input type="checkbox" data-k="try1"><span>Teckna ansvarsförsäkring</span></label>
+        <label><input type="checkbox" data-k="try2"><span>Se över sjukpenning och a-kassa</span></label>
+        <label><input type="checkbox" data-k="try3"><span>Ta fram enkla kundavtal och betalningsvillkor</span></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="ram">
+    <p class="etikett">Ekonomin</p>
+    <h2>Fem saker att förstå tidigt.</h2>
+    <p class="under">Det här är det som oftast överraskar nya företagare.</p>
+    <div class="fem">
+      <div><h3>Moms är inte dina pengar</h3><p>Du samlar in den åt Skatteverket. Håll reda på hur mycket som ska betalas in, och lägg det på ett eget konto.</p></div>
+      <div><h3>Eget uttag är inte lön</h3><p>Du beskattas för företagets överskott, inte för det du tar ut. Du betalar skatt på vinsten även om du låter pengarna ligga kvar.</p></div>
+      <div><h3>Preliminärskatten kan justeras</h3><p>Går verksamheten bättre eller sämre än du räknade med kan du lämna en ny preliminär inkomstdeklaration.</p></div>
+      <div><h3>Spara kvitton redan nu</h3><p>Vissa kostnader under 2026 kan vara avdragsgilla även om verksamheten startar 2027.</p></div>
+      <div><h3>Pengar på kontot är inte vinst</h3><p>Räkna med kommande utgifter, skatt och moms innan du bedömer hur det går.</p></div>
+    </div>
+  </section>
+
+  <section class="ram">
+    <p class="etikett">Året runt</p>
+    <h2>Rutiner och datum.</h2>
+    <p class="under">Vi fyller i exakta datum när du har bekräftat vilket momsintervall du har.</p>
+    <ul class="hjul">
+      <li><b>Löpande</b><span>Bokför och spara kvitton, så att det aldrig hopar sig.</span></li>
+      <li><b>Varje månad</b><span>Betala preliminärskatt. Kolla att pengarna för skatt och moms ligger på sina konton.</span></li>
+      <li><b>Momsintervall</b><span>Deklarera moms enligt det intervall du valde: månad, kvartal eller år.</span></li>
+      <li><b>Hösten</b><span>Följ upp hur året går och se om preliminärskatten behöver justeras.</span></li>
+      <li><b>Våren</b><span>Lämna inkomstdeklaration och redovisa din näringsverksamhet. Kolla datumet hos Skatteverket.</span></li>
+    </ul>
+  </section>
+
+  <section class="ram">
+    <p class="etikett">Bra att veta</p>
+    <h2>Länkar till myndigheterna.</h2>
+    <p class="under">Aktuella regler och avgifter finns alltid hos dem.</p>
+    <div class="lankar">
+      <a class="knapp lugn" href="https://verksamt.se" target="_blank" rel="noopener">Verksamt</a>
+      <a class="knapp lugn" href="https://www.skatteverket.se" target="_blank" rel="noopener">Skatteverket</a>
+      <a class="knapp lugn" href="https://www.forsakringskassan.se" target="_blank" rel="noopener">Försäkringskassan</a>
+      <a class="knapp lugn" href="https://www.pensionsmyndigheten.se" target="_blank" rel="noopener">Pensionsmyndigheten</a>
+    </div>
+  </section>
+
+  <div class="ram fot">
+    <p>Sidan är gjord för dig och finns inte i sökmotorer. Frågor eller ändringar: hör av dig till Lisa.</p>
+  </div>
+
+</main>
+
+<script>
+(function () {
+  var NYCKEL = "startguide-2027";
+  var boxar = Array.prototype.slice.call(document.querySelectorAll('.lista input[type=checkbox]'));
+  var raknare = document.getElementById('raknare');
+  var sparat = {};
+  try { sparat = JSON.parse(localStorage.getItem(NYCKEL) || '{}'); } catch (e) {}
+  function uppdatera() {
+    var klara = boxar.filter(function (b) { return b.checked; }).length;
+    raknare.textContent = klara + ' av ' + boxar.length + ' klara';
+  }
+  boxar.forEach(function (b) {
+    b.checked = !!sparat[b.getAttribute('data-k')];
+    b.addEventListener('change', function () {
+      sparat[b.getAttribute('data-k')] = b.checked;
+      try { localStorage.setItem(NYCKEL, JSON.stringify(sparat)); } catch (e) {}
+      uppdatera();
+    });
+  });
+  uppdatera();
+})();
+</script>
+</body>
+</html>

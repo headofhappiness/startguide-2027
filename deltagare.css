@@ -1,0 +1,524 @@
+/* ---------- deltagarsidornas formgivning ----------
+
+   Den gemensamma formgivningen for de sju deltagarsidorna. Lag den forst,
+   fore sidans egen <style>, sa att sidan kan skriva over det den behover:
+
+     <link rel="stylesheet" href="/assets/typsnitt/typsnitt.css">
+     <link rel="stylesheet" href="/assets/deltagare.css?v=2">
+
+   Vad en sida brukar satta sjalv efter den har filen:
+
+     --lila        avsandarens farg i listen hogst upp
+     --lasrad-spar lasradens bakgrund, om listen ar mork
+
+   Chefsvyns block ligger i deltagare-chef.css, visningssidornas skylt och
+   band i deltagare-demo.css. Allt som bara en eller tva sidor behover
+   stannar inline pa sidan.
+
+   Ordningen i filen ar medveten. Nagra selektorer forekommer tva ganger,
+   dar den senare overskriver den tidigare. Sortera inte om. */
+
+:root {
+  --kram: #FBF7EF;
+  --sand: #F2E9D8;
+  --navy: #123252;
+  --accent: #BF6A5B;
+  --accent-mork: #A25A4D;
+  --knapp: #A25A4D;          /* 5,11:1 mot vitt, klarar WCAG AA */
+  --knapp-hover: #8E4639;    /* 6,81:1 */
+  --lila: #5B6977;             /* avsandarlisten. Kunden satter sin egen farg
+                                  i sidans egen <style>. Den har gra galler
+                                  nar ingen kund ar satt. */
+  --turkos: #E9B79C;           /* persika */
+  --gul: #F9E0A9;              /* guld */
+  --ton-turkos: #FCF1EA;
+  --ton-gul: #FDF6E4;
+  --ton-persika: #FBF0ED;
+  --ton-lila: #EFF2F6;
+  --guld: #F9E0A9;
+  --persika: #E9B79C;
+  --gron: #7C9B8F;             /* salvia, ur varumarkets Canva-palett */
+  --linje: rgba(18, 50, 82, 0.14);
+  --tunn: rgba(18, 50, 82, 0.08);
+  --dampad: rgba(18, 50, 82, 0.72);
+}
+* { box-sizing: border-box; }
+a { color: #123252; text-decoration: none; }
+a:hover { color: #95503F; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--kram);
+  color: var(--navy);
+  font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 17px;
+  line-height: 1.62;
+}
+.ram { width: 100%; max-width: 74rem; margin: 0 auto; padding-inline: 20px; }
+
+/* ---- topp ---- */
+/* Listen foljer med vid scroll - avsandaren ska vara synlig hela
+   vagen, inte bara i det forsta ogonblicket. Statisk i utskrift, dar
+   en klistrad list upprepas pa varje sida. */
+.avsandare { background: var(--lila); color: #fff;
+  position: sticky; top: 0; z-index: 40; }
+/* Lasraden (assets/lasrad.js) installerar sig i botten av den klistrade
+   listen. Ligger den i avsandarlisten ar bakgrunden avsandarens farg, och
+   da duger inte skriptets marinbla standardspar: pa Eskilstunas lila blir
+   det en frammande rand, pa Leksands navy forsvinner det helt. En lattning
+   av listens egen farg fungerar oavsett vilken farg kunden har.
+   Pa de tva privatsidorna ligger raden i .topprad i stallet, dar listen ar
+   ljus och det morka standardsparet ar det ratta. Darfor sitter variabeln
+   har och inte pa :root. */
+.avsandare { --lasrad-spar: rgba(255, 255, 255, 0.22); }
+@media print { .avsandare { position: static; } }
+[id] { scroll-margin-top: 62px; }
+.avsandare .ram { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding-block: 11px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.avsandare-slut .ram { padding-block: 14px; }
+/* Underrubriken ar dampad mot avsandarens namn, men bara nastan: 14 px
+   med vanlig vikt behover 4,5:1 for att klara AA, och pa den gra
+   standardlisten gav 0,82 bara 4,41:1. 0,95 ger 5,27:1 dar, och minst
+   lika mycket pa en morkare kundfarg. Hierarkin bars anda av versaler,
+   vikt och teckenavstand - dampningen var aldrig det som bar den. */
+.avsandare em { font-style: normal; font-weight: 400; letter-spacing: 0.06em; text-transform: none; font-size: 14px; color: rgba(255, 255, 255, 0.95); }
+
+.topp {
+  background: var(--navy); color: var(--kram);
+  padding-block: 46px 58px;
+
+}
+.marke {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--guld); margin: 0 0 22px;
+}
+.marke span.prick { width: 5px; height: 5px; border-radius: 50%; background: var(--turkos); }
+.halsning {
+  margin: 0 0 14px;
+  font-size: clamp(16px, 1.9vw, 18px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--guld);
+}
+.topp h1 {
+  margin: 0 0 16px;
+  font-family: 'Source Serif 4', Georgia, serif; font-weight: 400;
+  font-size: clamp(30px, 5.4vw, 50px); line-height: 1.1; letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.topp h1 em { font-style: normal; color: var(--guld); }
+.ingressar { display: grid; gap: 14px; }
+.topp-rutnat { display: grid; gap: 34px; align-items: center; }
+.topp-bild { display: block; width: 100%; max-width: 460px; height: auto; border-radius: 16px; justify-self: center; }
+.topp p.ingress {
+  margin: 0; max-width: 34em;
+  font-size: clamp(17px, 2vw, 19px); color: rgba(251, 247, 239, 0.86);
+}
+
+/* ---- allmant ---- */
+section { padding-block: 38px; }
+h2 {
+  margin: 0 0 10px;
+  font-family: 'Source Serif 4', Georgia, serif; font-weight: 400;
+  font-size: clamp(24px, 3.4vw, 33px); line-height: 1.18; letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+h2 + p.under { margin: 0 0 28px; max-width: 38em; color: var(--dampad); }
+.etikett {
+  margin: 0 0 12px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: #95503F;
+}
+
+/* ---- borja har ---- */
+.borja {
+  display: grid; gap: 26px;
+  background: #fff;
+  border: 1px solid rgba(18, 50, 82, 0.16);
+  border-top: 6px solid var(--accent);
+  border-radius: 28px;
+  padding: 32px 30px 20px;
+  box-shadow: 0 3px 16px rgba(18, 50, 82, 0.07);
+}
+.borja h2 { margin-bottom: 12px; }
+.borja p { margin: 0 0 14px; color: var(--dampad); max-width: 34em; }
+.borja .knapp { font-size: 18px; padding: 15px 30px; }
+.koden {
+  background: var(--sand); border-radius: 22px; padding: 24px 24px;
+}
+.koden h3 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
+.koden p { margin: 0 0 10px; font-size: 15.5px; }
+.koden ul { margin: 0 0 12px; padding-left: 1.15em; font-size: 15.5px; color: var(--dampad); }
+.koden li { margin-bottom: 3px; }
+.koden .exempel {
+  display: inline-block; padding: 7px 14px;
+  background: #fff; border: 1px solid var(--linje); border-radius: 12px;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 16px; letter-spacing: 0.08em; color: var(--navy);
+}
+
+/* ---- valen ---- */
+.val { display: grid; gap: 20px;  grid-template-columns: minmax(0, 1fr); }
+.kort {
+  background: var(--ton-turkos);
+  box-shadow: 0 2px 12px rgba(18, 50, 82, 0.06);
+  border: 1px solid rgba(18, 50, 82, 0.16);
+  border-top: 6px solid var(--turkos);
+  border-radius: 24px;
+  padding: 26px 26px 28px;
+}
+.kort.gul { border-top-color: var(--gul); background: var(--ton-gul); }
+.kort.persika { border-top-color: var(--accent); background: var(--ton-persika); }
+.kort.lila { border-top-color: var(--navy); background: var(--ton-lila); }
+.kort h3 { margin: 0 0 4px; font-size: 20px; font-weight: 600; line-height: 1.3; }
+.kort p.lead { margin: 0 0 12px; font-weight: 600; color: var(--navy); }
+.sortera { margin: 0 0 16px; padding: 0 0 0 1.15em; }
+.sortera li { margin-bottom: 5px; color: var(--dampad); }
+.sortera li:last-child { margin-bottom: 0; }
+.utvardering { position: relative; background: #fff; border: 1px solid rgba(18, 50, 82, 0.16); border-top: 6px solid var(--turkos); border-radius: 28px; padding: 32px 30px 34px; box-shadow: 0 3px 16px rgba(18, 50, 82, 0.07); }
+.utvardering .ikon { position: absolute; top: 50%; right: 14%; margin: 0;
+  transform: translateY(-50%); width: 170px; height: 170px; }
+.utvardering .ikon svg { stroke: #A65D50; stroke-width: 1.15; }
+/* under 980 px fyller texten kortet och ikonen far flytta upp i hornet */
+@media (max-width: 980px) { .utvardering .ikon { top: 26px; right: 26px;
+  transform: none; width: 54px; height: 54px; } }
+@media (max-width: 560px) { .utvardering .ikon { top: 20px; right: 20px;
+  width: 40px; height: 40px; } }
+/* rubriken far inte lopa in under ikonen i hornet */
+@media (max-width: 980px) { .utvardering h2 { padding-right: 68px; } }
+@media (max-width: 560px) { .utvardering h2 { padding-right: 52px; } }
+.utvardering p { max-width: 38em; }
+.utvardering ul { margin: 0 0 16px; padding-left: 1.15em; color: var(--dampad); max-width: 38em; }
+.utvardering li { margin-bottom: 5px; }
+.kort p { margin: 0 0 16px; color: var(--dampad); }
+.kort p:last-child { margin-bottom: 0; }
+
+/* ---- formular ---- */
+form.start { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin: 0 0 10px; }
+form.start label { width: 100%; min-width: 0; }
+form.start input[type="email"] {
+  width: 100%; padding: 13px 16px;
+  background: #fff;
+  border: 1px solid var(--linje); border-radius: 14px;
+  font: inherit; font-size: 16px; color: var(--navy);
+}
+form.start input[type="email"]:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 1px; background: #fff;
+}
+.knapp {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 13px 26px;
+  background: var(--knapp); color: #fff;
+  border: 1px solid var(--knapp); border-radius: 99px;
+  font: inherit; font-size: 18px; font-weight: 600; text-decoration: none;
+  cursor: pointer; white-space: nowrap;
+}
+.knapp:hover { background: var(--knapp-hover); border-color: var(--knapp-hover); }
+.knapp:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+@media screen and (max-width: 420px) {
+  .knapp { white-space: normal; text-align: center; }
+}
+.knapp.lugn { background: #fff; color: var(--navy); border-color: rgba(18, 50, 82, 0.28); }
+.knapp.lugn:hover { background: var(--sand); }
+.lankrad { display: flex; flex-wrap: wrap; gap: 10px; }
+.besked { margin: 0; font-size: 15px; min-height: 0; }
+.besked:not(:empty) { margin-top: 10px; }
+.besked.fel { color: #95503F; font-weight: 600; }
+.besked.klar { color: #2F6B4F; font-weight: 600; }
+.finstilt { font-size: 14.5px; color: rgba(18,50,82,0.72); }
+
+/* ---- traffar ---- */
+.traffar { list-style: none; margin: 14px 0 0; padding: 0; }
+.traffar li {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px;
+  padding: 11px 0; border-bottom: 1px solid var(--linje);
+}
+.traffar li:first-child { border-top: 1px solid var(--linje); }
+.traffar .datum { flex: none; width: 5.6rem; font-weight: 600; font-size: 15.5px; font-variant-numeric: tabular-nums; }
+.traffar .amne { flex: 1 1 7rem; font-size: 15.5px; color: var(--dampad); }
+
+/* ---- integritet ---- */
+.lugnande { background: var(--sand); border-radius: 28px; padding: 32px 30px; }
+/* samma textmatt som .vidare: 680 px oavsett teckenstorlek */
+.lugnande > * { max-width: 42.5rem; }
+.lugnande h2 { margin-bottom: 14px; }
+.lugnande h3 { margin: 24px 0 10px; font-size: 18px; }
+.lugnande ul { margin: 0; padding-left: 1.2em; }
+.lugnande li { margin-bottom: 8px; color: var(--dampad); }
+.lugnande li:last-child { margin-bottom: 0; }
+.lugnande b { color: var(--navy); font-weight: 600; }
+
+/* ---- fot ---- */
+footer {
+  background: var(--navy); color: rgba(251, 247, 239, 0.74);
+  padding-block: 40px 46px; font-size: 15px;
+
+}
+footer a { color: var(--guld); }
+footer p { margin: 0 0 8px; }
+footer p:last-child { margin-bottom: 0; }
+
+@media (min-width: 46rem) {
+  .tre { grid-template-columns: repeat(3, 1fr); }
+  /* ett fjarde kort (t.ex. arbetsmiljo) lagger sig 2x2 i stallet for 3+1 */
+  .tre:has(> :nth-child(4)) { grid-template-columns: repeat(2, 1fr); }
+  .paminn { grid-template-columns: 1.25fr 1fr; align-items: start; }
+  .borja-par { grid-template-columns: 1.15fr 1fr; align-items: start; }
+  .topp-rutnat { grid-template-columns: 1.1fr 1fr; gap: 52px; align-items: center; }
+  .val { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .brevet { grid-template-columns: 1fr 1.5fr; align-items: start; }
+}
+@media (min-width: 64rem) {
+  .kanner { grid-template-columns: 1.3fr 1fr; gap: 44px; }
+  .spalter { grid-template-columns: repeat(3, 1fr); gap: 44px; }
+  .ledare { grid-template-columns: 300px 1fr; gap: 44px; }
+  .ingressar { grid-template-columns: 1.25fr 1fr; gap: 44px; align-items: start; }
+  .topp p.ingress { max-width: none; }
+
+}
+
+/* Korten: allt innehall uppe, knappen alltid langst ned */
+.val .kort { display: flex; flex-direction: column; }
+.val .botten { margin-top: auto; }
+.val .botten .lankrad, .val .botten form { margin: 0; }
+/* Tva kort staplade i en kolumn (t.ex. box 3 + box 4), sa att det
+   fjarde kortet hamnar under det tredje i stallet for under box 2. */
+.val .kolumn { display: flex; flex-direction: column; gap: 20px; align-self: start; }
+
+/* Exempeltraff i del 5 */
+.traff { margin: 0 0 16px; padding: 13px 15px 14px; border: 1.5px dashed var(--accent); border-radius: 14px; background: rgba(191, 106, 91, 0.06); }
+.traff-lapp { margin: 0 0 7px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #95503F; }
+.traff-nar { margin: 0; font-size: 15.5px; line-height: 1.45; color: var(--dampad); }
+.traff-nar b { display: block; color: var(--navy); font-size: 17px; font-weight: 700; }
+
+/* Tva ingangar till programmet */
+.vidarechef { margin: 14px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--dampad); }
+.vidarechef a { color: #95503F; font-weight: 600; border-bottom: 1px solid rgba(162, 90, 77, 0.4); }
+.valjrad { margin: 0 0 12px; font-size: 14.5px; line-height: 1.5; color: var(--dampad); }
+.valjrad b { color: var(--navy); font-weight: 700; }
+.lankrad.kol { display: grid; gap: 8px; }
+.lankrad.kol .knapp { width: 100%; }
+.lankrad.kol .knapp.lugn { background: var(--guld); color: #6E3B2F; border-color: rgba(184, 138, 46, 0.55); }
+.lankrad.kol .knapp.lugn:hover { background: #FCEBC2; border-color: rgba(184, 138, 46, 0.8); }
+
+/* Rabattkoden i programkortet */
+.kodruta { margin: 0 0 16px; padding: 14px 16px 15px; border-radius: 14px; background: rgba(249, 224, 169, 0.5); border: 1px solid rgba(184, 138, 46, 0.3); }
+.kodruta p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--dampad); }
+.kodruta b { color: var(--navy); font-weight: 700; }
+.kod { display: inline-block; margin-top: 2px; padding: 3px 10px; border-radius: 7px; background: var(--navy); color: var(--kram);
+       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14.5px; font-weight: 600; letter-spacing: 0.1em; }
+
+/* Fall-ut med mer detaljer */
+.mer { margin: 0 0 16px; border-top: 1px solid var(--linje); border-bottom: 1px solid var(--linje); }
+.mer > summary { padding: 11px 0; cursor: pointer; list-style: none; font-size: 15.5px; font-weight: 600; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+/* kontaktformularet pa "Om nagot kranglar" */
+.kontakt { display: grid; gap: 14px; max-width: 34em; margin: 0 0 14px; }
+.kontakt label { display: block; }
+.kontakt .finstilt { display: block; margin-bottom: 6px; }
+.kontakt input[type="email"], .kontakt textarea {
+  width: 100%; padding: 12px 14px; background: #fff;
+  border: 1px solid var(--linje); border-radius: 12px;
+  font: inherit; font-size: 16px; line-height: 1.5; color: var(--navy); }
+.kontakt textarea { min-height: 112px; resize: vertical; }
+.kontakt input:focus-visible, .kontakt textarea:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 1px; }
+/* honungsfallan ska inte kunna nas, varken med mus eller tangentbord.
+   Galler varje falla pa sidan, inte bara den i kontaktformularet:
+   Leksand har en till i paminnelsen, och en sida som far ett tredje
+   formular ska inte behova lagga till en egen rad. */
+.fallan { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.kontakt button { justify-self: start; }
+.mer > summary::-webkit-details-marker { display: none; }
+.mer > summary::before { content: "+"; display: inline-flex; align-items: center; justify-content: center; width: 19px; height: 19px; flex: none; border-radius: 50%; background: var(--sand); font-size: 15px; font-weight: 700; line-height: 1; }
+.mer[open] > summary::before { content: "\2212"; }
+.mer > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.mer ul { margin: 0 0 14px; padding-left: 1.15em; }
+.mer li { margin-bottom: 7px; font-size: 15px; line-height: 1.5; color: var(--dampad); }
+.mer li:last-child { margin-bottom: 0; }
+.mer li b { color: var(--navy); font-weight: 700; }
+
+/* Manadsbrevet */
+.brevet { display: grid; gap: 14px 40px; padding: 26px 28px 28px; background: var(--sand); border-left: 6px solid var(--guld); border-radius: 0 20px 20px 0; }
+.brevet .etikett { margin: 0 0 6px; }
+.brevet h3 { margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 25px; line-height: 1.2; letter-spacing: -0.018em; }
+.brevet p { margin: 0; color: var(--dampad); }
+.brevet .finstilt { color: rgba(18,50,82,0.72); }
+
+/* Paminnelsen */
+.samtal { position: relative; margin: 26px 0 0; padding: 24px 26px 26px; background: var(--ton-lila); border: 1px solid var(--linje); border-radius: 22px; }
+.samtal .ikon { position: absolute; top: 50%; right: 12%; margin: 0;
+  transform: translateY(-50%); width: 120px; height: 120px; }
+.samtal .ikon svg { stroke: #A65D50; stroke-width: 1.3; }
+.samtal > *:not(.ikon) { max-width: 40em; }
+@media (max-width: 980px) { .samtal .ikon { top: 22px; right: 22px;
+  transform: none; width: 46px; height: 46px; } }
+@media (max-width: 560px) { .samtal .ikon { width: 36px; height: 36px; } }
+/* rubriken fick inte plats bredvid ikonen nar den brots pa tva rader */
+@media (max-width: 980px) { .samtal h3 { padding-right: 58px; } }
+@media (max-width: 560px) { .samtal h3 { padding-right: 48px; } }
+.samtal h3 { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
+.samtal p { margin: 0 0 14px; max-width: 46em; color: var(--dampad); font-size: 16px; }
+.samtal .not { margin: 12px 0 0; font-size: 14.5px; line-height: 1.5; color: rgba(18,50,82,0.72); }
+.paminn { display: grid; gap: 20px 32px; margin: 26px 0 0; padding: 26px 28px 26px; background: var(--kram); border: 1px solid var(--linje); border-radius: 22px; }
+.paminn h3 { margin: 0 0 8px; font-size: 18px; font-weight: 700; }
+.paminn p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--dampad); }
+.paminn form { margin: 0; }
+.paminn input[type="email"] { background: #fff; }
+.paminn .knapp, .paminn button { background: var(--guld); color: #6E3B2F; border-color: rgba(184, 138, 46, 0.45); }
+.paminn .knapp:hover, .paminn button:hover { background: #FCEBC2; border-color: #FCEBC2; }
+.paminn .not { margin: 14px 0 0; font-size: 14.5px; line-height: 1.5; color: rgba(18,50,82,0.72); }
+
+/* Igenkanning */
+.kanner { display: grid; gap: 26px; align-items: start; }
+.kanner h2 { margin: 0 0 16px; }
+.kanner h2 em { font-style: normal; color: #95503F; }
+.kanner p { margin: 0 0 14px; color: var(--dampad); max-width: 30em; }
+.kanner p:last-child { margin-bottom: 0; }
+.lugnt { padding: 28px 28px 30px; background: #fff; border: 1px solid rgba(18, 50, 82, 0.16); border-top: 6px solid var(--gul); border-radius: 22px; box-shadow: 0 2px 12px rgba(18, 50, 82, 0.05); }
+.lugnt h3 { margin: 0 0 10px; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 25px; line-height: 1.25; letter-spacing: -0.018em; }
+.lugnt p { margin: 0; color: var(--dampad); }
+
+/* Tecken */
+.tecken { background: var(--navy); color: var(--kram); }
+.tecken h2 { color: var(--kram); margin-bottom: 30px; }
+.tecken .etikett.ljus { color: var(--persika); }
+.spalter { display: grid; gap: 28px; }
+.spalter h3 { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(251, 247, 239, 0.25); font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--persika); }
+.spalter ul { margin: 0; padding: 0; list-style: none; }
+.spalter li { position: relative; margin-bottom: 9px; padding-left: 17px; color: rgba(251, 247, 239, 0.86); font-size: 16px; }
+.spalter li::before { content: ""; position: absolute; left: 0; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.tecken .slut { margin: 30px 0 0; max-width: 54em; color: rgba(251, 247, 239, 0.8); }
+
+/* Programledaren */
+.ledare { display: grid; gap: 26px; align-items: center; }
+.ledare img { width: 100%; max-width: 300px; height: auto; border-radius: 22px; display: block; }
+.ledare h2 { margin: 0 0 14px; }
+.ledare p { margin: 0 0 12px; color: var(--dampad); max-width: 34em; }
+.ledare p:last-child { margin-bottom: 0; }
+
+/* Numrerade delar */
+.borja-topp h2 .nr, .kort h3 .nr {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--gul); color: #6E3B2F;
+  font-family: 'Figtree', sans-serif; font-size: 17px; font-weight: 700; line-height: 1;
+}
+/* Ettan hanger over kortets horn precis som 2-5 */
+.borja { position: relative; }
+.borja-topp .ikon { position: absolute; top: 26px; right: 28px; margin: 0; }
+.borja-topp h2 { display: block; padding-right: 54px; }
+.borja-topp h2 .nr {
+  position: absolute; top: -21px; left: -16px;
+  width: 44px; height: 44px; font-size: 19px;
+  border: 3px solid var(--kram);
+  box-shadow: 0 2px 9px rgba(18, 50, 82, 0.16);
+}
+
+/* I korten hanger siffran over ovre vanstra hornet, som en stegmarkor.
+   Ikonen flyttar till hoger sa att hornet blir fritt. */
+.val .kort { position: relative; }
+.val .kort .ikon { position: absolute; top: 24px; right: 24px; margin: 0; }
+.val .kort h3 { display: block; padding-right: 46px; }
+.val .kort h3 .nr {
+  position: absolute; top: -21px; left: -16px;
+  width: 44px; height: 44px; font-size: 19px;
+  border: 3px solid var(--kram);
+  box-shadow: 0 2px 9px rgba(18, 50, 82, 0.16);
+}
+
+/* Tre skattningar */
+.borja { display: block; }
+.borja-topp { margin: 0 0 24px; }
+.borja-topp p { max-width: 44em; }
+.tre { display: grid; gap: 16px; margin: 0 0 26px; }
+.tre > div { display: flex; flex-direction: column; padding: 22px 22px 24px; background: var(--kram); border: 1px solid var(--linje); border-radius: 20px; }
+.tre > div { position: relative; }
+.tre .ikon.liten { position: absolute; top: 20px; right: 20px; margin: 0;
+  width: 30px; height: 30px; }
+.tre .ikon.liten svg { stroke: #A65D50; stroke-width: 1.6; }
+.tre h3 { padding-right: 40px; }
+.tre h3 { margin: 0 0 8px; font-size: 18px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+.tre p { margin: 0 0 18px; font-size: 15.5px; line-height: 1.55; color: var(--dampad); }
+.tre .knapp { align-self: flex-start; margin-top: auto; font-size: 18px; padding: 13px 24px; white-space: normal; text-align: center; }
+.instrument { display: inline-block; margin-left: 2px; padding: 2px 8px; border-radius: 99px; background: var(--sand); font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em; color: rgba(18,50,82,0.72); white-space: nowrap; }
+.borja-par { display: grid; gap: 24px; }
+
+/* Ikoner */
+.ikon { display: block; width: 34px; height: 34px; margin: 0 0 14px; }
+.ikon svg { width: 100%; height: 100%; display: block; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke: var(--turkos); }
+.kort.gul .ikon svg { stroke: #B88A2E; }
+.kort.persika .ikon svg { stroke: var(--accent); }
+.kort.lila .ikon svg { stroke: var(--navy); }
+.borja .ikon svg { stroke: var(--accent); }
+.utvardering .ikon svg { stroke: #A65D50; }
+
+/* Mer tyngd i rubrikerna: storlek och vikt, inte versaler */
+.topp h1 { font-weight: 600; font-size: clamp(32px, 5.6vw, 54px); letter-spacing: -0.025em; }
+h2 { font-weight: 600; font-size: clamp(26px, 4.2vw, 40px); letter-spacing: -0.022em; }
+.kort h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+.koden h3 { font-size: 17px; font-weight: 700; }
+
+/* ---- modulöversikten ---- */
+#dinvag h2 { margin: 0 0 6px; }
+.vagblock { background: var(--sand); border-radius: 18px;
+  padding: clamp(18px, 2.4vw, 28px); margin-top: 20px;
+  display: grid; grid-template-columns: minmax(0, 540px) minmax(0, 1fr);
+  gap: clamp(18px, 2.6vw, 34px); align-items: center; }
+.vagen { min-width: 0; text-align: center; }
+.bagen { display: block; width: 100%; max-width: 560px; margin: 0 auto; height: auto; }
+.pil { fill: none; stroke: #A25A4D; stroke-width: 3.2; stroke-linecap: round;
+  stroke-linejoin: round; }
+.bage { fill: none; stroke: var(--f); stroke-width: 3.5; stroke-linecap: round;
+  transition: stroke-width 0.25s ease; }
+.bage[data-lage="1"] { stroke-width: 7; }
+.bage[data-lage="2"] { stroke-width: 13; }
+.summa { margin: 6px 0 0; font-size: 15px; color: var(--dampad);
+  font-variant-numeric: tabular-nums; }
+.moduler { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px;
+  min-width: 0; }
+.moduler li { display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 9px 13px; background: var(--kram); border: 1px solid var(--linje);
+  border-radius: 11px; }
+.moduler li[data-lage="2"] { border-color: var(--f); }
+.brickan { flex: none; width: 30px; height: 30px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 2px solid var(--f); color: var(--navy);
+  font-size: 13.5px; font-weight: 600; line-height: 1; }
+.moduler li[data-lage="1"] .brickan { border-width: 3.5px; }
+.moduler li[data-lage="2"] .brickan { background: var(--f); color: #FFFFFF; }
+.moduler li[data-lage="2"][style*="F9E0A9"] .brickan,
+.moduler li[data-lage="2"][style*="E9B79C"] .brickan { color: #123252; }
+.namn { flex: 1 1 8rem; min-width: 0; font-weight: 600; font-size: 15.5px; }
+.delar { display: inline; font-weight: 400; }
+.delar summary { display: inline; list-style: none; cursor: pointer;
+  font-size: 13px; color: var(--dampad); margin-left: 6px;
+  text-decoration: underline; text-underline-offset: 2px; }
+.delar summary::-webkit-details-marker { display: none; }
+.delar[open] summary { color: var(--navy); }
+.delar span { display: block; margin-top: 4px; font-size: 13px;
+  color: var(--dampad); line-height: 1.5; }
+.lage::before { content: ""; display: inline-block; width: 9px; height: 9px;
+  margin-right: 7px; vertical-align: -1px; border-radius: 50%;
+  border: 1.5px solid currentColor; }
+.lage[data-lage="1"]::before { background: linear-gradient(to right,
+  currentColor 50%, transparent 50%); }
+.lage[data-lage="2"]::before { background: currentColor; }
+.lage { flex: none; font: inherit; font-size: 13.5px; padding: 6px 13px;
+  border-radius: 999px; border: 1px solid var(--linje); background: transparent;
+  color: var(--dampad); cursor: pointer; min-width: 114px; text-align: left;
+  transition: border-color 0.2s ease, color 0.2s ease; }
+.lage:hover { border-color: var(--navy); color: var(--navy); }
+.lage[data-lage="1"] { border-color: var(--accent); color: var(--knapp); }
+.lage[data-lage="2"] { border-color: var(--knapp); background: var(--knapp);
+  color: #FFFFFF; }
+@media (max-width: 860px) {
+  .vagblock { grid-template-columns: minmax(0, 1fr); }
+  .vagen { order: -1; }
+  .bagen { max-width: 330px; }
+}
+@media (max-width: 480px) {
+  .moduler li { gap: 8px 10px; }
+  .namn { flex: 1 1 60%; order: 2; }
+  .lage { order: 3; margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .bage { transition: none; } }
